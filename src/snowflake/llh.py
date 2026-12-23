@@ -115,7 +115,7 @@ def read_single(llhout, llhcut=np.inf, lpat=r'^[+0-9]'):
             # If conversion fails, return the original Series/element
             return s
 
-    llhdat = pd.read_csv(llhout, sep='\s+', header=None,
+    llhdat = pd.read_csv(llhout, sep=r'\s+', header=None,
                          names='l rlogl x y z zenith azimuth e t a b'.split(),
                          usecols=lambda x: x[0] in 'lrxyzaetb', engine='python')
     select = llhdat['l'].str.match(lpat)
@@ -124,8 +124,8 @@ def read_single(llhout, llhcut=np.inf, lpat=r'^[+0-9]'):
                          names='ll losses'.split(), usecols=lambda x: x[0] == 'l')
     lssdat = lssdat.loc[(lssdat['ll'] == 'E') & np.roll(select, -2)]
     lssdat['losses'] = lssdat['losses'].apply(parse_losses)
-    llhdat.reset_index(drop=True, inplace=True)
-    lssdat.reset_index(drop=True, inplace=True)
+    llhdat = llhdat.reset_index(drop=True)
+    lssdat = lssdat.reset_index(drop=True)
     llhdat = pd.concat((llhdat, lssdat), axis=1)
     llhsteps = llhdat.loc[(llhdat['rlogl'] < llhcut)]
     return llhsteps

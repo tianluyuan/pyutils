@@ -654,8 +654,8 @@ def splitP(infile, outdir, subeventstreams=None, append_fname=False):
         Path to the input file.
     outdir : str
         Directory to store the output P-frame files.
-    subeventstreams : list, optional
-        Specific sub-event streams to include. Default is None.
+    subeventstreams : str or list, optional
+        Specific sub-event stream(s) to include. Default is None.
     append_fname : bool, optional
         Whether to append the input file name to the output file names. Default is False.
 
@@ -663,13 +663,14 @@ def splitP(infile, outdir, subeventstreams=None, append_fname=False):
     -------
     None
     """
+    if isinstance(subeventstreams, str):
+        subeventstreams = [subeventstreams]
     with dataio.I3File(infile) as f:
         while f.more():
             pfr = f.pop_physics()
             eve = pfr['I3EventHeader']
             if (subeventstreams is not None and
-                (eve.sub_event_stream != subeventstreams or
-                 eve.sub_event_stream not in subeventstreams)):
+                eve.sub_event_stream not in subeventstreams):
                 continue
             parents = f.get_mixed_frames()
             outfile = dataio.I3File(

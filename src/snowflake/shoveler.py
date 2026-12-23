@@ -1,7 +1,7 @@
 """ Useful functions for working with steamshovel
 """
-from I3Tray import I3Units
 from icecube import dataclasses
+from icecube.icetray import I3Units
 
 
 def cascade_reshape(cascade):
